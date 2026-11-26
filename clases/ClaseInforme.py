@@ -2,8 +2,8 @@ class Informe:
 
     def __init__(self, tipo: str, fecha: str, id: int = None):
         self.__id = id
-        self.tipo = tipo
-        self.fecha = fecha
+        self.__tipo = tipo
+        self.__fecha = fecha
 
     #----------------Getter-----------
 

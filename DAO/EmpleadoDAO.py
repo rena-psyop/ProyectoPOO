@@ -6,6 +6,9 @@ sys.path.append(
     os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 )
 
+from seguridad import hash_contrasena
+from seguridad import verificar_contrasena
+
 from clases.ClaseEmpleado import Empleado
 from conn.conexion import conexion
 
@@ -19,15 +22,16 @@ def validacion(correo_ingresado, contrasena_ingresada):
   cursor = mi_conexion.cursor()
 
   try:
-    sql = "SELECT correo, contrasena FROM empleado WHERE correo = %s AND contrasena = %s"
-    # Aquí se usan los parámetros que recibe la función
-    cursor.execute(sql, (correo_ingresado, contrasena_ingresada))
+    sql = "SELECT correo, contrasena, rol FROM empleado WHERE correo = %s"
+    cursor.execute(sql, (correo_ingresado.strip().lower(),))
     resultado = cursor.fetchone()
 
     if resultado:
-      return True
-    else:
-      return False
+    # Si 'resultado' es una tupla: resultado[1] es contrasena; si es dict: resultado["contrasena"]
+        hash_guardado = resultado[1] if not isinstance(resultado, dict) else resultado["contrasena"]
+    if hash_guardado and verificar_contrasena(contrasena_ingresada, hash_guardado):
+        return True
+    return False
 
   except Exception as e:
     print(f"Ocurrió un error: {e}")
@@ -47,11 +51,14 @@ def crear_empleado(nombre, direccion, telefono, correo, contrasena, rol, fecha_i
     cursor = mi_conexion.cursor()
 
     try:
+
+        contrasena_hasheada = hash_contrasena(contrasena)
+
         sql = """
             INSERT INTO empleado (nombre, direccion, telefono, correo, contrasena, rol, fecha_inicio, salario) 
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         """
-        valores = (nombre, direccion, telefono, correo, contrasena, rol, fecha_inicio, salario)
+        valores = (nombre, direccion, telefono, correo, contrasena_hasheada, rol, fecha_inicio, salario)
         
         cursor.execute(sql, valores)
         mi_conexion.commit()
@@ -82,6 +89,7 @@ def buscar_empleado(id_empleado):
     cursor = mi_conexion.cursor()
 
     try:
+        
         sql = """
             SELECT id, nombre, direccion, telefono, correo, rol, fecha_inicio, salario 
             FROM empleado 
@@ -122,13 +130,16 @@ def actualizar_empleado(id_empleado, nombre, direccion, telefono, correo, contra
     cursor = mi_conexion.cursor()
 
     try:
+
+        contrasena_hasheada = hash_contrasena(contrasena)
+
         sql = """
             UPDATE empleado 
             SET nombre = %s, direccion = %s, telefono = %s, correo = %s, 
                 contrasena = %s, rol = %s, fecha_inicio = %s, salario = %s 
             WHERE id = %s
         """
-        valores = (nombre, direccion, telefono, correo, contrasena, rol, fecha_inicio, salario, id_empleado)
+        valores = (nombre, direccion, telefono, correo, contrasena_hasheada, rol, fecha_inicio, salario, id_empleado)
 
         cursor.execute(sql, valores)
         mi_conexion.commit()

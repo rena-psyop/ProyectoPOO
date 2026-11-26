@@ -26,11 +26,11 @@ class Empleado(Usuario):
         super().__init__(nombre, rol, direccion, telefono, correo)
 
         # Guardamos la contraseña (si es un atributo propio de Empleado) y el resto
-        self.id = id
-        self.contrasena = contrasena
-        self.rol = rol
-        self.fecha_inicio = fecha_inicio
-        self.salario = salario
+        self.__id = id
+        self.__contrasena = contrasena
+        self.__rol = rol
+        self.__fecha_inicio = fecha_inicio
+        self.__salario = salario
 
     #------------------Property------------------
     @property

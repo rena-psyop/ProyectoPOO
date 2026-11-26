@@ -1,0 +1,133 @@
+[
+  {
+    "fecha_utc": "2026-11-26T04:01:18.364291+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Santiago de Chile",
+      "pais": "Chile",
+      "temperatura_c": 22.7,
+      "humedad_pct": 44.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:01:31.064656+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Mendoza",
+      "pais": "Argentina",
+      "temperatura_c": 18.5,
+      "humedad_pct": 69.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:02:05.161254+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Valdivia",
+      "pais": "Chile",
+      "temperatura_c": 12.4,
+      "humedad_pct": 76.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:02:23.383132+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Petrohué",
+      "pais": "Chile",
+      "temperatura_c": 12.0,
+      "humedad_pct": 87.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:02:48.870851+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Berlín",
+      "pais": "Alemania",
+      "temperatura_c": -1.0,
+      "humedad_pct": 73.0,
+      "codigo_clima": 3,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:03:08.399329+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Ciudad de Neuquén",
+      "pais": "Argentina",
+      "temperatura_c": 19.7,
+      "humedad_pct": 25.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:03:28.313323+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Renca",
+      "pais": "Chile",
+      "temperatura_c": 21.8,
+      "humedad_pct": 50.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:04:07.227423+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Quellón",
+      "pais": "Chile",
+      "temperatura_c": 9.2,
+      "humedad_pct": 95.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T04:07:51.582408+00:00",
+    "tipo": "tipo_cambio_pago",
+    "datos": {
+      "moneda_origen": "USD",
+      "moneda_destino": "EUR",
+      "monto_original": 10.0,
+      "tasa_conversion": 0.91449,
+      "monto_convertido": 9.14
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T14:20:01.215287+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Santiago de Chile",
+      "pais": "Chile",
+      "temperatura_c": 27.5,
+      "humedad_pct": 31.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  },
+  {
+    "fecha_utc": "2026-11-26T15:29:39.153003+00:00",
+    "tipo": "clima_proyecto",
+    "datos": {
+      "ciudad": "Papudo",
+      "pais": "Chile",
+      "temperatura_c": 21.1,
+      "humedad_pct": 69.0,
+      "codigo_clima": 0,
+      "recomendacion_operativa": "Condiciones favorables para planificación operativa."
+    }
+  }
+]

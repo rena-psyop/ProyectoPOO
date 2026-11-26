@@ -6,12 +6,15 @@ sys.path.append(
     os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 )
 
+from APIS.servicios_externos import consultar_clima_proyecto, consultar_tipo_cambio
+
 from DAO.DepartamentoDAO import *
 from DAO.EmpleadoDAO import *
 from DAO.informeDAO import *
 from DAO.proyectoDAO import *
 from DAO.RegistroTiempoDAO import *
 from DAO.UsuarioDao import *
+from DAO.APISDao import *
 
 
 def MenuMain():
@@ -24,7 +27,8 @@ def MenuMain():
     print(" [4]  Menú de Proyectos")
     print(" [5]  Menú de Registro de Tiempo")
     print(" [6]  Menú de Usuarios")
-    print(" [7]  Salir")
+    print(" [7]  Menú de APIS")
+    print(" [8]  Salir")
     print("=" * 40)
     
     opcion = input("Seleccione una opción: ")
@@ -121,16 +125,31 @@ def menu_usuarios():
     return opcion
 
 
+def Menu_Apis():
+    print("\n" + "=" * 40)
+    print("              MENU DE APIS")
+    print("=" * 40)
+    print(" [1] Consultar Clima")
+    print(" [2] Consultar Divisas")
+    print(" [3] Volver al menú principal")
+
+    opcion = input("Seleccione una opción: ")
+    return opcion
+
+
 # ----------------------------------------------------------
 # FUNCIÓN PRINCIPAL (CONTROLADOR DE TODOS LOS MENÚS)
 # ----------------------------------------------------------
 def main():
-    while True:
+    ejecutando_main = True
+
+    while ejecutando_main:
         opcion_main = MenuMain()
 
         # 1. MENÚ DEPARTAMENTOS
         if opcion_main == "1":
-            while True:
+            en_menu_depa = True
+            while en_menu_depa:
                 op_depa = MenuDepa()
                 if op_depa == "1":
                     print("\n[Crear Departamento]")
@@ -150,20 +169,28 @@ def main():
                     id_departamento = input("Ingrese el ID del departamento a eliminar: ")
                     eliminar_departamento(id_departamento)
                 elif op_depa == "5":
-                    break  # Vuelve al Menú Principal
+                    en_menu_depa = False
                 else:
                     print("\nOpción inválida. Intente nuevamente.")
 
+
+
         # 2. MENÚ EMPLEADOS
         elif opcion_main == "2":
-            while True:
+            en_menu_emp = True
+            while en_menu_emp:
                 op_emp = menu_empleados()
                 if op_emp == "1":
                     print("\n[Crear Empleado]")
                     nombre = input("Ingrese el nombre del empleado: ")
                     direccion = input("Ingrese la dirección: ")
                     telefono = input("Ingrese el teléfono: ")
-                    correo = input("Ingrese el correo: ")
+                    
+                    correo = validar_correo(input("Ingrese el correo: "))
+                    if not correo:
+                        print("Correo inválido.")
+                    return None
+
                     contrasena = input("Ingrese la contraseña: ")
                     rol = input("Ingrese el rol: ")
                     fecha_inicio = input("Ingrese la fecha de inicio: ")
@@ -190,13 +217,16 @@ def main():
                     id_empleado = input("Ingrese el ID del empleado a eliminar: ")
                     eliminar_empleado(id_empleado)
                 elif op_emp == "5":
-                    break
+                    en_menu_emp = False
                 else:
                     print("\nOpción inválida. Intente nuevamente.")
 
+
+
         # 3. MENÚ INFORMES
         elif opcion_main == "3":
-            while True:
+            en_menu_inf = True
+            while en_menu_inf:
                 op_inf = menu_informes()
                 if op_inf == "1":
                     print("\n[Crear Informe]")
@@ -218,13 +248,16 @@ def main():
                     id_informe = input("Ingrese el ID del informe a eliminar: ")
                     eliminar_informe(id_informe)
                 elif op_inf == "5":
-                    break
+                    en_menu_inf = False
                 else:
                     print("\nOpción inválida. Intente nuevamente.")
 
+
+
         # 4. MENÚ PROYECTOS
         elif opcion_main == "4":
-            while True:
+            en_menu_proy = True
+            while en_menu_proy:
                 op_proy = menu_proyectos()
                 if op_proy == "1":
                     print("\n[Crear Proyecto]")
@@ -248,13 +281,16 @@ def main():
                     id_proyecto = input("Ingrese el ID del proyecto a eliminar: ")
                     eliminar_proyecto(id_proyecto)
                 elif op_proy == "5":
-                    break
+                    en_menu_proy = False
                 else:
                     print("\nOpción inválida. Intente nuevamente.")
 
+
+
         # 5. MENÚ REGISTRO DE TIEMPO
         elif opcion_main == "5":
-            while True:
+            en_menu_reg = True
+            while en_menu_reg:
                 op_reg = menu_registro_tiempo()
                 if op_reg == "1":
                     print("\n[Registrar Tiempo]")
@@ -278,13 +314,16 @@ def main():
                     id_registro = input("Ingrese el ID del registro a eliminar: ")
                     eliminar_registro_tiempo(id_registro)
                 elif op_reg == "5":
-                    break
+                    en_menu_reg = False
                 else:
                     print("\nOpción inválida. Intente nuevamente.")
 
+
+
         # 6. MENÚ USUARIOS
         elif opcion_main == "6":
-            while True:
+            en_menu_usu = True
+            while en_menu_usu:
                 op_usu = menu_usuarios()
                 if op_usu == "1":
                     print("\n[Crear Usuario]")
@@ -310,19 +349,90 @@ def main():
                     id_usuario = input("Ingrese el ID del usuario a eliminar: ")
                     eliminar_usuario(id_usuario)
                 elif op_usu == "5":
-                    break
+                    en_menu_usu = False
                 else:
                     print("\nOpción inválida. Intente nuevamente.")
 
-        # 7. SALIR (Cerrar sesión y volver a Inicio.py)
+
+        # 7. Menú APIs
         elif opcion_main == "7":
+            en_menu_api = True
+            while en_menu_api:
+                op_api = Menu_Apis()
+
+                if op_api == "1":
+                    print("\n--- CONSULTA DE CLIMA (PLANIFICACIÓN OPERATIVA) ---")
+                    ciudad = input("Ingrese la ciudad del proyecto: ")
+                    ok, resultado = consultar_clima_proyecto(ciudad)
+
+                    if ok:
+                        print(f"\nCiudad: {resultado['ciudad']} ({resultado['pais']})")
+                        print(f"Temperatura actual: {resultado['temperatura_c']} °C")
+                        print(f"Humedad relativa: {resultado['humedad_pct']}%")
+                        print(f"Código climático: {resultado['codigo_clima']}")
+                        print(f"Recomendación: {resultado['recomendacion_operativa']}")
+                        print("Registro guardado en datos_externos.json.")
+                    else:
+                        print(f"\nAviso: {resultado}")
+
+                elif op_api == "2":
+                    print("\n--- CONSULTA DE DIVISAS (PAGOS INTERNACIONALES) ---")
+                    origen = input("Moneda de origen (ej. USD, CLP, EUR): ")
+                    destino = input("Moneda de destino (ej. CLP, USD, EUR): ")
+                    monto_texto = input("Ingrese el monto a convertir: ")
+
+                    try:
+                        monto = float(monto_texto)
+                    except ValueError:
+                        print("\nAviso: Ingrese un monto numérico válido.")
+                        monto = None
+
+                    if monto is not None:
+                        ok, resultado = consultar_tipo_cambio(origen, destino, monto)
+                        if ok:
+                            print(f"\nMonto original: {resultado['monto_original']} {resultado['moneda_origen']}")
+                            print(f"Tasa de conversión: {resultado['tasa_conversion']}")
+                            print(f"Monto convertido: {resultado['monto_convertido']} {resultado['moneda_destino']}")
+                            print("Registro guardado en datos_externos.json.")
+                        else:
+                            print(f"\nAviso: {resultado}")
+
+                elif op_api == "3":
+                    print("\nVolviendo al menú principal...")
+                    en_menu_api = False
+
+                else:
+                    print("\nOpción inválida. Intente nuevamente.")
+            
+
+
+        # 8. SALIR (Cerrar sesión y volver a Inicio.py)
+        elif opcion_main == "8":
             print("\nCerrando sesión. Volviendo al inicio...")
-            import Inicio  # Importación local para evitar errores circulares
-            Inicio.iniciar_sesion_sistema()  # Vuelve a desplegar el código de Inicio.py
-            return
+            ejecutando_main = False
         else:
             print("\nOpción no válida en el menú principal. Intente nuevamente.")
 
 
 if __name__ == "__main__":
     main()
+
+
+
+def puede_ver_apis(usuario_actual) -> bool:
+    if usuario_actual is None:
+        return False
+
+    rol = getattr(usuario_actual, "rol", None)
+    if rol is None and isinstance(usuario_actual, dict):
+        rol = usuario_actual.get("rol", "")
+
+    if not isinstance(rol, str):
+        return False
+
+    rol_limpio = rol.strip().upper()
+    # Bloquea explícitamente empleado y usuario; solo permite administrador
+    if rol_limpio in {"EMPLEADO", "USUARIO"}:
+        return False
+
+    return rol_limpio in {"ADMIN", "ADMINISTRADOR", "ADMIN_RRHH"}

@@ -3,9 +3,9 @@ class Proyecto():
     def __init__(self, nombreProyecto: str, descripcion: str, fecha_inicio_Proyecto: str, id: int = None):
         
         self.__id = id
-        self.nombreProyecto = nombreProyecto
-        self.descripcion = descripcion
-        self.fecha_inicio_Proyecto = fecha_inicio_Proyecto
+        self.__nombreProyecto = nombreProyecto
+        self.__descripcion = descripcion
+        self.__fecha_inicio_Proyecto = fecha_inicio_Proyecto
 
     #----------------Getter-----------
 

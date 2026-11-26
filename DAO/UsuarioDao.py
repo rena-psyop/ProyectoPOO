@@ -9,7 +9,7 @@ sys.path.append(
 from clases.ClaseUsuario import Usuario  # Ajusta si tu archivo tiene otro nombre
 from conn.conexion import conexion
 
-def Registro(nombreRegistro_Ingresado, direccionRegistro_Ingresado, telefonoRegistro_Ingresado, CorreoRegistro_ingresado):
+def Registro(nombreRegistro_Ingresado, direccionRegistro_Ingresado, telefonoRegistro_Ingresado, CorreoRegistro_ingresado, ContrasenaRegistro_Ingresado):
     # 1. Llamamos a la función UNA SOLA VEZ y guardamos la conexión real
     mi_conexion = conexion()
 
@@ -21,8 +21,8 @@ def Registro(nombreRegistro_Ingresado, direccionRegistro_Ingresado, telefonoRegi
         # 2. Usamos la variable 'mi_conexion' (sin paréntesis) para el cursor
         cursor = mi_conexion.cursor()
         
-        sql = "INSERT INTO usuario (nombre, direccion, telefono, correo) VALUES (%s, %s, %s, %s)"
-        valores = (nombreRegistro_Ingresado, direccionRegistro_Ingresado, telefonoRegistro_Ingresado, CorreoRegistro_ingresado)
+        sql = "INSERT INTO usuario (nombre, direccion, telefono, correo, contrasena) VALUES (%s, %s, %s, %s, %s)"
+        valores = (nombreRegistro_Ingresado, direccionRegistro_Ingresado, telefonoRegistro_Ingresado, CorreoRegistro_ingresado, ContrasenaRegistro_Ingresado)
         
         cursor.execute(sql, valores)
 
@@ -43,7 +43,7 @@ def Registro(nombreRegistro_Ingresado, direccionRegistro_Ingresado, telefonoRegi
         if mi_conexion:
             mi_conexion.close()
 
-def crear_usuario(nombre, direccion, telefono, correo):
+def crear_usuario(nombre, direccion, telefono, correo, ContrasenaRegistro_Ingresado):
     mi_conexion = conexion()
 
     if not mi_conexion:
@@ -54,10 +54,10 @@ def crear_usuario(nombre, direccion, telefono, correo):
 
     try:
         sql = """
-            INSERT INTO usuario (nombre, direccion, telefono, correo) 
-            VALUES (%s, %s, %s, %s)
+            INSERT INTO usuario (nombre, direccion, telefono, correo, contrasena) 
+            VALUES (%s, %s, %s, %s, %s)
         """
-        valores = (nombre, direccion, telefono, correo)
+        valores = (nombre, direccion, telefono, correo, contrasena)
         
         cursor.execute(sql, valores)
         mi_conexion.commit()
@@ -90,7 +90,7 @@ def buscar_usuario(id_usuario):
     try:
         # Cambiamos 'usuarios' por 'usuario' (en singular)
         sql = """
-            SELECT id, nombre, direccion, telefono, correo 
+            SELECT id, nombre, direccion, telefono, correo, contrasena
             FROM usuario 
             WHERE id = %s
         """
@@ -119,7 +119,7 @@ def buscar_usuario(id_usuario):
 
 #------------------------------------------------------------------------------
 
-def actualizar_usuario(id_usuario, nombre, direccion, telefono, correo):
+def actualizar_usuario(id_usuario, nombre, direccion, telefono, correo, contrasena):
     mi_conexion = conexion()
 
     if not mi_conexion:
@@ -131,10 +131,10 @@ def actualizar_usuario(id_usuario, nombre, direccion, telefono, correo):
     try:
         sql = """
             UPDATE usuario 
-            SET nombre = %s, direccion = %s, telefono = %s, correo = %s 
+            SET nombre = %s, direccion = %s, telefono = %s, correo = %s, contrasena = %s 
             WHERE id = %s
         """
-        valores = (nombre, direccion, telefono, correo, id_usuario)
+        valores = (nombre, direccion, telefono, correo, contrasena, id_usuario)
 
         cursor.execute(sql, valores)
         mi_conexion.commit()

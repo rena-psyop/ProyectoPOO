@@ -11,7 +11,7 @@ from clases.ClaseEmpleado import *
 class Departamento():
     def __init__(self, nombreDepa: str, id: int = None):
         self.__id = id
-        self.nombreDepa = nombreDepa
+        self.__nombreDepa = nombreDepa
 
     #----------------Getter-----------
 

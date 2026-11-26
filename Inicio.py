@@ -6,9 +6,12 @@ sys.path.append(
     os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 )
 
+from seguridad import hash_contrasena, verificar_contrasena, leer_contrasena_asteriscos
+
 from DAO.EmpleadoDAO import validacion
 from DAO.UsuarioDao import Registro
 from main import main
+from validaciones import validar_correo, validar_telefono, validar_fecha, validar_positivo
 
 
 def mostrar_menu():
@@ -21,50 +24,51 @@ def mostrar_menu():
 
 
 # Bucle principal para mantener el programa corriendo
-while True:
+ejecutando = True
+
+while ejecutando:
     mostrar_menu()
+    opcion = None
 
     try:
         opcion = int(input("Ingrese una opcion: "))
     except ValueError:
         print("\n Opción no válida. Por favor, ingrese un número.")
-        continue
 
-    # Evaluamos la opción elegida
-    if opcion == 1:
-        # Bucle específico para repetir el inicio de sesión si hay errores
-        while True:
-            print("\n--- INICIO DE SESIÓN ---")
-            correo = input("Ingrese su correo Electronico: ")
-            contrasena = input("Ingrese su contraseña: ")
+    if opcion is not None:
+        if opcion == 1:
+            sesion_activa = True
 
-            # Llamamos a la función de validación pasándole los datos ingresados
-            es_valido = validacion(correo, contrasena)
+            while sesion_activa:
+                print("\n--- INICIO DE SESIÓN ---")
+                correo = input("Ingrese su correo Electronico: ")
+                contrasena = leer_contrasena_asteriscos("Ingrese su contraseña: ")
 
-            if es_valido:
-                print("\n ¡Inicio de sesión exitoso! Bienvenido.")
-                main()  # Ejecuta el menú del sistema
-                break   # Al cerrar sesión en el main, rompe este bucle y vuelve al menú principal
+                es_valido = validacion(correo, contrasena)
+
+                if es_valido:
+                    print("\n ¡Inicio de sesión exitoso! Bienvenido.")
+                    main()
+                    sesion_activa = False
+                else:
+                    print("\n Correo o contraseña inválida. Intente nuevamente.")
+
+        elif opcion == 2:
+            print("\n--- REGISTRO ---")
+            print("Ingrese los siguientes datos:")
+
+            nombreRegistro = input("Ingrese su nombre: ")
+            direccionRegistro = input("Ingrese su direccion: ")
+            telefonoRegistro = input("Ingrese su numero telefonico: ")
+            correoRegistro = input("Ingrese su correo: ")
+            contrasena = leer_contrasena_asteriscos("Ingrese su contraseña: ")
+
+            registro = Registro(nombreRegistro, direccionRegistro, telefonoRegistro, correoRegistro, contrasena)
+
+            if registro:
+                print("\n ¡Se registró con éxito!\n")
             else:
-                print("\n Correo o contraseña inválida. Intente nuevamente.")
-                # El bucle se repite automáticamente aquí pidiendo los datos otra vez
+                print("\n Error al registrarse.\n")
 
-    elif opcion == 2:
-        print("\n--- REGISTRO ---")
-        print("Ingrese los siguientes datos:")
-        
-        nombreRegistro = input("Ingrese su nombre: ")
-        direccionRegistro = input("Ingrese su direccion: ")
-        telefonoRegistro = input("Ingrese su numero telefonico: ")
-        correoRegistro = input("Ingrese su correo: ")
-
-        registro = Registro(nombreRegistro, direccionRegistro, telefonoRegistro, correoRegistro)
-
-        if registro:
-            print("\n ¡Se registró con éxito!\n")
         else:
-            print("\n Error al registrarse.\n")
-        # Vuelve automáticamente al menú principal
-
-    else:
-        print("\n Opción no válida. Intente nuevamente.\n")
+            print("\n Opción no válida. Intente nuevamente.\n")

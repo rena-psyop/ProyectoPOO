@@ -1,11 +1,12 @@
 class Usuario:
 
-    def __init__(self, nombre:str, direccion:str, telefono:str, correo:str, id: int = None):
+    def __init__(self, nombre:str, direccion:str, telefono:str, correo:str, contrasena:str,  id: int = None):
         self.__id = id
-        self.nombre = nombre
-        self.direccion = direccion
-        self.telefono = telefono
-        self.correo = correo
+        self.__nombre = nombre
+        self.__direccion = direccion
+        self.__telefono = telefono
+        self.__correo = correo
+        self.__contrasena = contrasena
 
 
         print("Se a registrado el empleado {} exitosamente".format(nombre))
@@ -32,6 +33,10 @@ class Usuario:
     @property
     def correo(self) -> str:
         return self._correo
+    
+    @property
+    def contrasena(self):
+        return self._contrasena
 
 
     #--------------------------------Setters---------------------------------
@@ -80,7 +85,10 @@ class Usuario:
 
         self._correo = valor_limpio #Aqui pasa a ser protegido
 
-
+    @contrasena.setter
+    def contrasena(self, valor:str):
+        valor_limpio = valor.strip()
+        self.__contrasena
     #--------------------------------------Fin del setter----------------------------------------------
 
 def RegistroUsuario():
@@ -89,8 +97,9 @@ def RegistroUsuario():
         direccion = input("Ingrese su dirección: ")
         telefono = input("Ingrese su teléfono: ")
         correo = input("Ingrese su correo: ")
+        contrasena = input("Ingrese una contraseña: ")
 
-        return Usuario(nombre, direccion, telefono, correo)
+        return Usuario(nombre, direccion, telefono, correo, contrasena)
 
     except ValueError as error:
         print(f"Error de validacion{error}")

@@ -2,9 +2,9 @@ class RegistroTiempo:
 
     def __init__(self, fecha: str, horas: str, descripcion: str, id: int = None):
         self.__id = id
-        self.fecha = fecha
-        self.horas = horas
-        self.descripcion = descripcion
+        self.__fecha = fecha
+        self.__horas = horas
+        self.__descripcion = descripcion
 
     #----------------Getter-----------
     @property
